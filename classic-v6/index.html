@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f1f1eb">
+  <meta name="description" content="撕开汤汤物语卡包，五张卡牌依次跃出、环绕旋转，左右轻滑发现下一张。">
+  <title>汤汤物语 · 拆卡</title>
+  <link rel="preload" as="image" href="assets/pack.webp">
+  <link rel="stylesheet" href="style.css?v=7-mobile">
+</head>
+<body>
+  <main class="phone sound-on" id="phone" data-state="loading" aria-label="汤汤物语拆卡">
+    <audio id="background-music" src="assets/background-music.mp3" autoplay loop preload="auto" playsinline aria-hidden="true"></audio>
+    <button class="sound-button" id="sound" aria-label="关闭声音" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 5 5 9H2v6h3l5 4z"/><path class="sound-cross" d="m16 9 6 6m0-6-6 6"/><path class="sound-wave" d="M14 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+    <section class="stage" id="stage" aria-label="拆包互动区">
+      <canvas class="ribbons" id="ribbons" aria-hidden="true"></canvas>
+      <div class="pack-shadow" id="pack-shadow" aria-hidden="true"></div>
+      <div class="cards" id="cards" aria-label="五张物语卡牌"></div>
+      <div class="pack" id="pack">
+        <div class="inner-light" id="inner-light" aria-hidden="true"></div>
+        <img class="pack-body" id="pack-body" src="assets/pack.webp" alt="汤汤物语卡牌包装" draggable="false">
+        <img class="pack-strip" id="pack-strip" src="assets/pack.webp" alt="" draggable="false" aria-hidden="true">
+        <svg class="tear-edge" viewBox="0 0 236 345" aria-hidden="true"><path id="edge-path" d=""/></svg>
+        <div class="seam-hint" aria-hidden="true"><span class="start-bead"></span><span class="seam-track"></span><span class="finger-dot"></span></div>
+        <div class="tear-spark" id="tear-spark" aria-hidden="true">✦</div>
+        <div class="tear-touch" id="tear-touch" role="slider" tabindex="0" aria-label="从左向右拖动撕开封口，也可按右方向键" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
+      <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+    </section>
+    <div class="hint" id="hint"><p id="guide">正在装好卡牌…</p><button id="open-button" disabled>轻点拆开</button></div>
+    <div class="result-actions" id="result-actions"><div class="card-caption"><h2 id="card-title">夏日物语</h2><span id="card-count">1 / 5</span></div><nav class="dots" id="dots" aria-label="选择卡牌"></nav><p>左右滑动切换 · 轻点查看</p><button class="again-button" id="again">再拆一包</button></div>
+    <div class="live-status" id="live-status" role="status" aria-live="polite"></div>
+    <dialog id="detail" aria-label="卡牌大图"><button class="close-detail" id="close-detail" aria-label="关闭大图">×</button><div class="detail-card" id="detail-card"><img id="detail-image" alt=""><span class="laminate" aria-hidden="true"></span></div><h2 id="detail-title"></h2><button class="detail-return" id="detail-return">收好卡牌</button></dialog>
+  </main>
+  <script src="app.js?v=7-mobile"></script>
+  <script src="bgm.js?v=1"></script>
+</body>
+</html>

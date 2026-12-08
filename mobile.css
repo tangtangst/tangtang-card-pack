@@ -1,0 +1,37 @@
+/* Width fills the phone; the visible browser height controls the content rows. */
+body{position:fixed;inset:0;width:100%;height:var(--view-height,100dvh);display:grid;place-items:center;overflow:hidden}
+.phone{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);width:375px;max-width:none}
+#effects{height:100%}
+.topbar{left:20px;right:20px;top:var(--header-top,18px);height:40px}
+.wordmark{font-size:16px;letter-spacing:2px}.wordmark>span{font-size:10px;letter-spacing:1.5px;margin-top:5px}.sound-button{width:40px;height:40px}
+.pack-position{position:absolute;left:var(--pack-x);top:var(--pack-y);width:236px;height:345px;transform:scale(var(--pack-scale));transform-origin:0 0;z-index:8;pointer-events:none}
+.pack{left:0;top:0;pointer-events:auto;transform:rotate(-1deg)}
+.pack-shadow{left:calc(187.5px - var(--pack-width)*.41);top:calc(var(--pack-y) + var(--pack-height) + 12px);width:calc(var(--pack-width)*.82)}
+.mouth-flash{left:calc(187.5px - var(--pack-width)*.45);top:calc(var(--mouth-y) - 12px);width:calc(var(--pack-width)*.9)}
+.hero-shell{left:var(--card-x);top:var(--card-y);width:var(--card-width);height:var(--card-height)}
+.hero-float{transform:rotate(-1deg)}.deck-ghosts img{left:calc(var(--card-x) + 3px);top:calc(var(--card-y) + 4px);width:calc(var(--card-width) - 4px);height:calc(var(--card-height) - 6px)}
+.card-aura{left:6px;top:calc(var(--card-y) - 30px);width:363px;height:calc(var(--card-height) + 60px)}
+.reveal-ring{left:calc(var(--card-x) - 11px);top:calc(var(--card-y) - 14px);width:calc(var(--card-width) + 22px);height:calc(var(--card-height) + 28px)}
+.seal-controls,.card-controls{inset:0;top:0;left:0;right:0;pointer-events:none;text-align:left}
+.seal-controls p{position:absolute;left:20px;right:20px;top:var(--info-top);margin:0;font-size:20px;font-weight:500;line-height:26px;letter-spacing:2px}
+.seal-controls .pack-note{position:absolute;left:20px;right:20px;top:calc(var(--info-top) + 32px);margin:0;font-size:12px;line-height:17px;letter-spacing:.3px;color:#8c8171}
+.seal-controls button,.card-controls .primary-button{position:absolute;left:140px;right:20px;bottom:var(--footer-bottom);top:auto;width:215px;min-width:0;max-width:none;height:48px;padding:0 16px;margin:0;border-radius:25px;font-size:15px;letter-spacing:1px;pointer-events:auto}
+.seal-controls button{background:linear-gradient(120deg,#fff2d2,#f8d49a);border:0;color:#64513b;font-weight:600}
+.card-controls h1{position:absolute;left:20px;right:78px;top:var(--info-top);font-size:20px;line-height:26px;letter-spacing:1px;font-weight:500;margin:0}
+.card-controls p{position:absolute;left:20px;right:65px;top:calc(var(--info-top) + 32px);font-size:12px;line-height:17px;letter-spacing:0;margin:0}
+.card-counter{position:absolute;right:20px;top:calc(var(--info-top) + 7px);font-size:12px;line-height:16px;letter-spacing:1px}.card-counter>span:first-child{display:none}
+.secondary-controls{position:static;margin:0;max-width:none;height:0}.secondary-controls .dots{position:absolute;left:auto;right:15px;top:calc(var(--info-top) + 25px);transform:none;pointer-events:auto}.dot{width:22px;height:32px}
+.secondary-controls #restart{position:absolute;right:70px;top:var(--header-top);height:40px;min-width:76px;font-size:12px;pointer-events:auto}
+.collection-button{left:20px;bottom:var(--footer-bottom);width:108px;height:48px;justify-content:center;padding:0 10px;font-size:13px}
+.pack-remnant{bottom:-36px;opacity:.65}
+.special-effects{top:calc(var(--card-y) - 50px);height:calc(var(--card-height) + 100px)}
+.special-orbit{left:8px;top:40px;width:359px;height:calc(var(--card-height) + 20px)}.special-orbit.second{left:4px;top:56px;width:367px;height:calc(var(--card-height) - 12px)}
+.special-caption{left:143px;right:auto;top:calc(var(--info-top) + 6px);width:128px;font-size:10px;line-height:17px;letter-spacing:2px}
+.special-stars i{transform:rotate(calc(var(--i)*30deg)) translateY(calc(var(--card-height)*-.48))}
+.collection-panel{padding:var(--header-top) 20px var(--footer-bottom)}
+.collected-card{width:min(278px,calc((var(--info-top) - 130px)*.635));height:auto;aspect-ratio:256/403;margin-top:16px}
+@keyframes card-breathe{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(.3deg)}}
+
+.restart-button{position:absolute;right:50px;top:0;width:76px;height:40px;padding:0;background:transparent;color:#81776a;font-size:12px;pointer-events:auto}
+
+.music-button{position:absolute;right:50px;top:0}.music-button svg{width:19px;height:19px}.music-off-mark{display:block}.music-on .music-off-mark{display:none}.restart-button{right:98px;width:70px}
