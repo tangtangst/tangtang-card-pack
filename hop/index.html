@@ -714,7 +714,7 @@ function camera(){
 }
 function drawStack(scroll){
  const origin=floorY+scroll;
- if(origin<H+10)cached('tray',-115,origin-9,230,57,()=>table(9));
+ if(origin<H+10)cached('tray',-115,origin-9,230,57,()=>{c.translate(115,0);table(9)});
  for(const p of deck){
   const y=origin-p.i*pitch+springOffset(impactAge,points-p.i);
   if(y<H+2&&y>-45)cake(p.x,y,p.k)
