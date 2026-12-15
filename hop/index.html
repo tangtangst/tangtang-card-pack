@@ -1425,8 +1425,9 @@ function piece(i){
  document.addEventListener('visibilitychange',()=>{if(document.hidden){endPeek();drag=null}});
  function cover(){
   const old=[W,H,menuFloor,menuRim,phoneLayout];
-  W=Math.max(405,layout.vw*405/375);H=812*405/375;menuFloor=603;menuRim=73;phoneLayout=true;
-  at(187.5,0,375/405,()=>{
+  W=Math.max(405,layout.vw*405/375);H=812*405/375;menuFloor=603;menuRim=73-layout.trim*.20;phoneLayout=true;
+  const cut=layout.trim;
+  at(187.5,-cut*.56,375/405,()=>{
    scene();table(menuFloor);cake(0,menuFloor-42,1,1.14);cake(-1,menuFloor-86,0,1.13);vapor(-98,menuFloor-81,.93);vapor(100,menuFloor-71,.74)
   });
   [W,H,menuFloor,menuRim,phoneLayout]=old;
@@ -1435,11 +1436,16 @@ function piece(i){
   resourceBar(funds(),stamina.left);
    gear(337,72);
 
+ c.save();c.translate(0,-cut*.13);
  if(logo.naturalWidth)c.drawImage(logo,37.5,122,300,79.69);txt('温 汤 发 糕 铺',187.5,222,15.5,'#985936','Round',.35);path('M103 222h23m123 0h23',null,'#d79554',1.8);
- at(187.5,283,.90,()=>{path('M-38 -8L-30 -2L-24 -12L-17 -2L-9 -8L-12 8H-35Z',gold,ink,2);path('M-34 4H-13',null,'#cb7932',1.7);ball(-24,-2,2.4,rose);txt(high+' 层',19,0,high>999?14:18,ink,'Round',.65)});
+ c.restore();
+ at(187.5,283-cut*.36,.90,()=>{path('M-38 -8L-30 -2L-24 -12L-17 -2L-9 -8L-12 8H-35Z',gold,ink,2);path('M-34 4H-13',null,'#cb7932',1.7);ball(-24,-2,2.4,rose);txt(high+' 层',19,0,high>999?14:18,ink,'Round',.65)});
+ c.save();c.translate(0,-cut*.56);
  if(ready)at(187.5,480-Math.sin(now*3)*2.2,1,()=>c.drawImage(looks[equipped].cover,-70.5,-153,141,153),Math.sin(now*2)*.023);
  star(107,372,.9);star(266,423,.7);star(259,363,.58);
- at(326,252,1,()=>{at(-5,-2,1,()=>{box(-22,-26,45,51,6,'#ffdc78',ink,2)},-.18);at(1,-1,1,()=>{box(-22,-27,45,51,6,light,ink,2);box(-18,-23,37,39,3,'#bae4fa');c.save();c.beginPath();c.roundRect(-18,-23,37,39,3);c.clip();if(photos[0].naturalWidth)c.drawImage(photos[0],-18,-29,37,49.33);c.restore();iconPuzzle(17,1,.58,'#88d6ef')},.13);ribbon(0,24,'拼图');if(won>seen)ball(23,-25,7,'#ff6850','#fff8de',2.2)});
+ c.restore();
+ at(326,252-cut*.30,1-cut*.0011,()=>{at(-5,-2,1,()=>{box(-22,-26,45,51,6,'#ffdc78',ink,2)},-.18);at(1,-1,1,()=>{box(-22,-27,45,51,6,light,ink,2);box(-18,-23,37,39,3,'#bae4fa');c.save();c.beginPath();c.roundRect(-18,-23,37,39,3);c.clip();if(photos[0].naturalWidth)c.drawImage(photos[0],-18,-29,37,49.33);c.restore();iconPuzzle(17,1,.58,'#88d6ef')},.13);ribbon(0,24,'拼图');if(won>seen)ball(23,-25,7,'#ff6850','#fff8de',2.2)});
+ c.translate(0,-cut*.79);
  for(let x of [47,328])circle(x,697,29.5,'#ffedab');
  at(47,697,1,()=>{for(let j=0;j<4;j++)box(j%2*16-14.5,Math.floor(j/2)*16-14.5,12.5,12.5,3.3,['#ff9d7d','#a4d8c4','#ffcf6e','#a3d6f1'][j],ink,2)});
  at(328,697,1,()=>{path('M-7 -14Q0 -5 7 -14L18 -7L13 1L9 -1V14H-9V-1L-13 1L-18 -7Z','#a8d6f7',ink,2.1);path('M-6 -13Q0 -3 6 -13L4 -8L0 -3L-4 -8Z','#fff4d5',ink,1.5);path('M-8 7H8',null,ink,1.5);ball(0,3,1.6,ink)});
@@ -1542,7 +1548,8 @@ function piece(i){
   touch.setAttribute('aria-label',!puzzle?'温汤发糕铺':asking?'查看原图？本次消耗 '+peekPrice+' 温泉币':'汤汤拼图');
   function button(id,label,x,y,w,h,action){
    const b=document.createElement('button');b.id=id;b.setAttribute('aria-label',label);
-   const {left,top,z}=layout;
+   const {left,top,z,trim}=layout;
+   if(!puzzle)y-=trim*(id==='album'?.30:y>600?.79:0);
    Object.assign(b.style,{left:left+x*z+'px',top:top+y*z+'px',width:w*z+'px',height:h*z+'px'});
    b.onclick=action;touch.append(b)
   }
@@ -1572,9 +1579,13 @@ function piece(i){
  function render(puzzle){
   const css=getComputedStyle(document.documentElement),width=cv.clientWidth,height=cv.clientHeight;
   const safe=Math.max(0,(parseFloat(css.paddingTop)||0)-(puzzle?14:35)),bottom=Math.max(0,(parseFloat(css.paddingBottom)||0)-(puzzle?10:30));
-  const z=Math.min(width/375,(height-safe-bottom)/812);
-  const left=(width-375*z)/2,top=(height-812*z+safe-bottom)/2,ratio=cv.width/width;
-  layout={left,top,z,vw:width/z,pad:top/z};
+  const usable=height-safe-bottom;
+  const mobile=!puzzle&&height>width&&width<=600;
+  const z=Math.min(width/375,usable/(mobile?690:812));
+  // Preserve the 375 x 812 composition, using vertical gaps for browser bars.
+  const trim=mobile?Math.max(0,Math.min(122,812-usable/z)):0;
+  const left=(width-375*z)/2,top=(height-(812-trim)*z+safe-bottom)/2,ratio=cv.width/width;
+  layout={left,top,z,trim,vw:width/z,pad:top/z};
   c.save();c.setTransform(ratio*z,0,0,ratio*z,left*ratio,top*ratio);
   c.fillStyle=puzzle?'#fff1d5':'#ffdda2';c.fillRect(-width/z,-height/z,3*width/z,3*height/z);
   if(puzzle){if(peeking&&performance.now()>=expiry)peeking=false;board()}else cover();
