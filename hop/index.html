@@ -290,6 +290,10 @@ dialog .heart{position:absolute;left:50%;transform:translateX(-50%);top:-35px}
 #rules p{line-height:1.7;font-size:15px}
 @media(max-height:385px){dialog{max-height:83dvh;overflow:auto;padding:12px}dialog .heart{display:none}#refill{padding-top:20px}}
 
+@media(max-width:600px) and (orientation:portrait){
+ main:has(#score:not([hidden])) header{left:var(--gameEdge,17px);right:var(--gameEdge,17px);width:auto}
+ #veil article,#veil.finish article,#veil:has(#wardrobe:not([hidden])) article,dialog{box-sizing:border-box;width:calc(100vw - 2 * var(--gameEdge,17px))!important;max-width:none}
+}
 </style>
 <canvas id="view" aria-label="点击起跳，接住从两侧滑来的温汤发糕"></canvas>
 <main>
@@ -1461,25 +1465,29 @@ function piece(i){
   const tray=rest.slice(page*4,page*4+4);
   const note=peeking?'':used.length===20?'拼图完成！':!count?'通过第 '+(n*20+1)+' 关，解锁第一片':selectedTile>=0?'点一下你想放的位置':rest.length?'拖动碎片，拼出完整画面':'再过 1 关，解锁下一片';
   for(let i=0;i<12;i++)for(let j=0;j<25;j++)ball(i*36+(j%2)*18,j*36,1.5,'#f8dfb8');
-   circle(34,47,18);path('M37 39L29 47L37 55',null,ink,3.3);
+ const {head,tabs,info,boardY,rail,u}=layout;
+ c.save();c.translate(0,head-47);
+ circle(36,47,18);path('M39 39L31 47L39 55',null,ink,3.3);
  txt('汤汤拼图',187.5,47,25,ink,'Round',.9);star(117,47,.66);star(258,47,.66);
- circle(341,47,18);txt('?',341,47,22,ink,'Bold',.2);
+ circle(339,47,18);txt('?',339,47,22,ink,'Bold',.2);c.restore();
  for(let j=0;j<2;j++){
-  let x=22+j*170,y=91;
+  let x=18+j*174,y=tabs;c.save();c.translate(x,y);c.scale(165/161,1-u*.125);x=y=0;
   if(j===n){box(x,y+3,161,48,15,ink,ink,2);box(x,y,161,48,15,'#ffdb79',ink,2.2)}
   else box(x,y,161,48,15,'#fff9ed','#c6986b',1.7);
   c.save();c.beginPath();c.roundRect(x+6,y+5,37,38,10);c.clip();if(photos[j].naturalWidth)c.drawImage(photos[j],x+6,y-1,37,49.33);c.restore();
   txt(j?'月亮抱枕':'海边柠夏',x+96,y+24,16.5,j===n?ink:'#986646','Round',j===n?.55:.15);
   if(won<=20&&j===1){at(x+143,y+23,.8,()=>{path('M-6 -1V-5A6 6 0 0 1 6 -5V-1',null,ink,2.8);box(-9,-2,18,14,4,gold,ink,2.1);ball(0,5,1.9,ink)})}
+ c.restore();
  }
- iconPuzzle(37,169,.54,'#ffaa82');txt('已解锁  '+count+' / 20',57,169,15,ink,'Round',.25,ink,'left');
+ c.save();c.translate(0,info-169);
+ iconPuzzle(30,169,.54,'#ffaa82');txt('已解锁  '+count+' / 20',50,169,15,ink,'Round',.25,ink,'left');
 
- if(count&&used.length<20&&photo.naturalWidth)at(336,169,1,()=>{
+ if(count&&used.length<20&&photo.naturalWidth)at(345,169,1,()=>{
   path('M-10.5 0 Q0 -12 10.5 0 Q0 12 -10.5 0Z',null,ink,1.85);
   ball(0,0,3.15,ink);
  });
- const x=37.5,y=202;
- box(x-11,y-11+4,322,422,21,'#d58f58',ink,2.2);box(x-11,y-11,322,422,21,'#ffdfa3',ink,2.2);box(x-4,y-4,308,408,14,light);
+ c.restore();const x=37.5,y=boardY;
+ box(18,y-11+4,339,422,21,'#d58f58',ink,2.2);box(18,y-11,339,422,21,'#ffdfa3',ink,2.2);box(x-4,y-4,308,408,14,light);
  c.save();c.translate(x,y);c.beginPath();c.roundRect(0,0,300,400,10);c.clip();box(0,0,300,400,0,'#f7dfb9');
  for(let i=0;i<20;i++)at((i%4)*75,(i>>2)*80,1,()=>{
   let p=piece(i);c.lineWidth=1.15;c.strokeStyle='#d3ae7f';c.stroke(p);
@@ -1490,32 +1498,33 @@ function piece(i){
  }
  if(peeking||used.length===20)c.drawImage(photo,0,0,300,400);else for(let i of used)at((i%4)*75,(i>>2)*80,1,()=>tile(i,false));c.restore();
  box(x,y,300,400,10,null,'#bb8051',1.4);
- txt(note,187.5,643,14,'#9e6338','Round',.2);
- box(-3,671,381,175,28,'#ffc777','#975637',2.1);
- for(let i=0;i<12;i++)box(i*36,675,17,160,0,'#fffcdb38');for(let i=0;i<4;i++)box(0,686+i*36,375,17,0,'#fffcdb38');
- box(12,684,351,108,20,'#fff7df','#cd8b4d',1.6);
-
+ txt(note,187.5,643-69*u,14,'#9e6338','Round',.2);
+ c.save();c.translate(0,rail-738);
+ const railH=118-31*u;
+ box(18,738-railH/2,339,railH+5,22,'#ffc777','#975637',2.1);
+ box(24,744-railH/2,327,railH-13,17,'#fff7df','#cd8b4d',1.6);
   const many=rest.length>4;
   for(let j=0;j<tray.length;j++){
    const id=tray[j],cx=slotX(j,many);
-   if(id===selectedTile)box(cx-35,695,70,86,14,'#ffe391','#d59244',1.6);
+   if(id===selectedTile)box(cx-31,700+6*u,62,76-12*u,14,'#ffe391','#d59244',1.6);
    if(drag?.id===id&&drag.moved&&!drag.swiping)continue;
-   const k=many?.63:.70;
+   const k=many?.58:.64;
    at(cx-37.5*k,738-40*k,k,()=>tile(id,true))
   }
   if(!tray.length)txt(used.length===20?'已集齐 20 块碎片':'暂时没有可拼的碎片',187.5,738,16,'#ac7141');
   if(many){
-   path('M34 731l-7 7 7 7',null,page?ink:'#dfc19a',3);
-   path('M341 731l7 7-7 7',null,(page+1)*4<rest.length?ink:'#dfc19a',3);
+   path('M40 731l-7 7 7 7',null,page?ink:'#dfc19a',3);
+   path('M335 731l7 7-7 7',null,(page+1)*4<rest.length?ink:'#dfc19a',3);
    const pages=Math.ceil(rest.length/4);
-   for(let j=0;j<pages;j++)ball(187.5+(j-(pages-1)/2)*13,803,3,j===page?ink:'#fff5d7')
+   for(let j=0;j<pages;j++)ball(187.5+(j-(pages-1)/2)*13,738+railH/2-3,2.2,j===page?ink:'#fff5d7')
   }
+  c.restore();
   if(drag?.moved&&!drag.swiping){
    const pt=drag;
    at(pt.x-37.5,pt.y-40,1,()=>tile(pt.id,true))
   }
   if(asking){
-    box(-5000,-5000,10000,10000,0,'#42231578');
+    c.translate(0,-layout.trim/2);box(-5000,-5000,10000,10000,0,'#42231578');
  box(48,320,279,178,26,'#cb8552',ink,2.5);
  box(48,315,279,177,26,'#fff6df',ink,2.5);
  txt('查看原图？',187.5,352,21,ink,'Round',.6);
@@ -1530,7 +1539,7 @@ function piece(i){
 
   }
  }
- function slotX(j,many){return many?80+j*71.5:61+j*84.5}
+ function slotX(j,many){return many?87+j*67:69+j*79}
  function turn(d){
   const target=page+d;
   if(target<0||target*4>=pool(n).length)return;
@@ -1550,6 +1559,13 @@ function piece(i){
    const b=document.createElement('button');b.id=id;b.setAttribute('aria-label',label);
    const {left,top,z,trim}=layout;
    if(!puzzle)y-=trim*(id==='album'?.30:y>600?.79:0);
+   if(puzzle){
+    if(asking)y-=trim/2;
+    else if(id==='eye'){x=320;y=layout.info-20+4*layout.u;w=50;h=40-8*layout.u}
+    else if(id==='lemon'||id==='moon'){x=id==='lemon'?17:191;y=layout.tabs-1;h=53-6*layout.u}
+    else if(id==='leavePuzzle'||id==='puzzleRules'){x=id==='leavePuzzle'?10:313;y=layout.head-25;h=50;w=52}
+    else{x=id==='prevPieces'?14:317;y=layout.rail-43;w=44;h=86}
+   }
    Object.assign(b.style,{left:left+x*z+'px',top:top+y*z+'px',width:w*z+'px',height:h*z+'px'});
    b.onclick=action;touch.append(b)
   }
@@ -1578,14 +1594,17 @@ function piece(i){
  }
  function render(puzzle){
   const css=getComputedStyle(document.documentElement),width=cv.clientWidth,height=cv.clientHeight;
-  const safe=Math.max(0,(parseFloat(css.paddingTop)||0)-(puzzle?14:35)),bottom=Math.max(0,(parseFloat(css.paddingBottom)||0)-(puzzle?10:30));
+  const safe=Math.max(0,(parseFloat(css.paddingTop)||0)-35),bottom=Math.max(0,(parseFloat(css.paddingBottom)||0)-30);
   const usable=height-safe-bottom;
-  const mobile=!puzzle&&height>width&&width<=600;
+  const mobile=height>width&&width<=600;
   const z=Math.min(width/375,usable/(mobile?690:812));
   // Preserve the 375 x 812 composition, using vertical gaps for browser bars.
   const trim=mobile?Math.max(0,Math.min(122,812-usable/z)):0;
   const left=(width-375*z)/2,top=(height-(812-trim)*z+safe-bottom)/2,ratio=cv.width/width;
-  layout={left,top,z,trim,vw:width/z,pad:top/z};
+  const u=trim/122;
+  layout={left,top,z,trim,u,head:47-20*u,tabs:91-34*u,info:169-49*u,boardY:202-57*u,rail:738-106*u,vw:width/z,pad:top/z};
+  const gutter=(left+17*z)+'px';
+  if(css.getPropertyValue('--gameEdge')!==gutter)document.documentElement.style.setProperty('--gameEdge',gutter);
   c.save();c.setTransform(ratio*z,0,0,ratio*z,left*ratio,top*ratio);
   c.fillStyle=puzzle?'#fff1d5':'#ffdda2';c.fillRect(-width/z,-height/z,3*width/z,3*height/z);
   if(puzzle){if(peeking&&performance.now()>=expiry)peeking=false;board()}else cover();
@@ -1594,7 +1613,7 @@ function piece(i){
  function xy(e){return {x:(e.clientX-layout.left)/layout.z,y:(e.clientY-layout.top)/layout.z}}
  function put(id,x,y){
   if(!pool(n).includes(id))return;
-  if(Math.abs(x-(75+(id%4)*75))>37.5||Math.abs(y-(242+Math.floor(id/4)*80))>40){
+  if(Math.abs(x-(75+(id%4)*75))>37.5||Math.abs(y-(layout.boardY+40+Math.floor(id/4)*80))>40){
    beep(280,190,.09);return
   }
   selectedTile=-1;placed[n].push(id);save();
@@ -1603,9 +1622,9 @@ function piece(i){
  touch.onpointerdown=e=>{
   if(mode!=='puzzle'||asking||peeking||drag||e.target!==touch||!e.isPrimary||e.button!==0)return;
   const {x,y}=xy(e),r=pool(n);
-  if(selectedTile>=0&&x>=37.5&&x<=337.5&&y>=202&&y<=602){put(selectedTile,x,y);draw();return}
-  if(y<681||y>798)return;
-  const j=Math.round((x-slotX(0,r.length>4))/(r.length>4?71.5:84.5));
+  if(selectedTile>=0&&x>=37.5&&x<=337.5&&y>=layout.boardY&&y<=layout.boardY+400){put(selectedTile,x,y);draw();return}
+  if(Math.abs(y-layout.rail)>56-14*layout.u)return;
+  const j=Math.round((x-slotX(0,r.length>4))/(r.length>4?67:79));
   const id=r[page*4+j];if(j<0||j>3||id==null)return;
   e.preventDefault();touch.setPointerCapture(e.pointerId);
   drag={pid:e.pointerId,id,x,y,x0:x,y0:y,moved:false,swiping:false,offset:e.pointerType==='touch'?28:0}
@@ -1614,7 +1633,7 @@ function piece(i){
   if(!drag||e.pointerId!==drag.pid)return;
   const {x,y}=xy(e);
   if(!drag.moved&&Math.hypot(x-drag.x0,y-drag.y0)<6)return;
-  drag.moved=true;drag.swiping=pool(n).length>4&&y>670&&Math.abs(x-drag.x0)>30;
+  drag.moved=true;drag.swiping=pool(n).length>4&&y>layout.rail-60&&Math.abs(x-drag.x0)>30;
   drag.x=x;drag.y=y-drag.offset;draw()
  };
  touch.onpointerup=e=>{
